@@ -1,5 +1,5 @@
 %% calculate movement of an electron through the laser beam
-function [t,x,y,z,ux,uy,uz,ax,ay,az]=Trajectory(ti,tf,xi,yi,zi,pxi,pyi,pzi)
+function [x,y,z,ux,uy,uz,ax,ay,az]=Trajectory(t,xi,yi,zi,pxi,pyi,pzi)
 global LaserField;
 % qi(1:3) holds 3D position
 % qi(4:6) holds 3D momentum
@@ -12,7 +12,10 @@ qi(5)=pyi;
 qi(6)=pzi;
 options=odeset('RelTol',1e-9);
 % solve the ODE using Lorentz transforms
-[t,q]=ode45(@Lorentz,[ti,tf],qi,options);
+[traw,qraw]=ode45(@Lorentz,[t(1),t(end)],qi,options);
+% interpolate for evenly-spaced points
+q = interp1(traw,qraw,t);
+
 % q is now an array such that
 % q(:,1:3) holds 3D positions
 % q(:,4:6) holds 3D momenta
