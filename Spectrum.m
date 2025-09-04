@@ -17,7 +17,7 @@ if nargin==1
 end
 
 teven=tmin:dt:tmax;
-Aeven=interp1(t,A,teven,'spline');%sample function with even spacing and with points separated by power of 2.
+Aeven=interp1(t,A,teven,'spline'); % sample function with even spacing and with points separated by power of 2.
 Anu=fft(Aeven)*dt;
 for n=1:nmax/2+1
   Inu(n)=abs(Anu(n)).^2/pi;
